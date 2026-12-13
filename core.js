@@ -3,7 +3,7 @@ const { spawn } = require('node:child_process');
 const path = require('node:path');
 const fs = require('node:fs/promises');
 
-const VERSION = 'oxidec 1.0.0-alpha';
+const VERSION = 'oxideplc 1.0.0-alpha';
 const TARGETS = ['s7-1200', 's7-1500', 'iec-st'];
 const MAX_SOURCE = 256 * 1024;
 const MAX_OUTPUT = 8 * 1024 * 1024;
@@ -71,7 +71,7 @@ function runTool(executable, args, { cwd, signal, timeout = 30000, maxBytes = MA
     const abort = () => finish(Error('PLC command cancelled.'));
     try {
       child = spawn(executable, args, { cwd, shell: false, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
-    } catch { return finish(Error('Cannot start oxidec; review the configured executable.')); }
+    } catch { return finish(Error('Cannot start oxideplc; review the configured executable.')); }
     const collect = list => chunk => {
       if (done) return;
       size += chunk.length;
@@ -82,7 +82,7 @@ function runTool(executable, args, { cwd, signal, timeout = 30000, maxBytes = MA
     child.stderr.on('error', () => finish(Error('Cannot read PLC report.')));
     child.stdout.on('data', collect(stdout));
     child.stderr.on('data', collect(stderr));
-    child.on('error', () => finish(Error('Cannot start oxidec; review the configured executable.')));
+    child.on('error', () => finish(Error('Cannot start oxideplc; review the configured executable.')));
     child.on('close', (code, endedBySignal) => {
       clearTimeout(killTimer);
       if (endedBySignal) return finish(Error('PLC process ended by signal.'));

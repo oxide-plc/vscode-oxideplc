@@ -1,6 +1,6 @@
 # OxidePLC Local (private extension)
 
-Use the installed local oxidec CLI from explicit VS Code commands. No Rust language
+Use the installed local oxideplc CLI from explicit VS Code commands. No Rust language
 server, Cargo invocation, native compilation, accounts, telemetry, source upload or
 physical deployment is supplied. rust-analyzer retains Rust language ownership.
 The extension is Apache-2.0. See [license scopes and proprietary-output permissions](../../LICENSING.md).
@@ -11,6 +11,6 @@ See the repository's [setup and trust guide](../../docs/vscode.md) and
 
 The extension is plain CommonJS with no npm dependencies or compilation step.
 Run `node --test test/*.test.js` here after building the repository's release
-oxidec; tests launch that reviewed local compiler only in temporary test projects.
+oxideplc; tests launch that reviewed local compiler only in temporary test projects.
 Use OXIDEPLC_TEST_COMPILER for an alternate absolute compiler path.
 Do not publish this package or create a marketplace listing.

@@ -17,7 +17,7 @@ async function harness(t) {
   const document = { uri: uri(input), version: 1, isDirty: false, getText: () => text };
   const commands = new Map(), values = new Map(), messages = [], events = {}, calls = [];
   const disposable = { dispose() {} };
-  const state = { target: 'iec-st', compiler: path.resolve('trusted-oxidec'), report: 'success', token: { isCancellationRequested: false, onCancellationRequested(fn) { state.cancel = fn; return disposable; } } };
+  const state = { target: 'iec-st', compiler: path.resolve('trusted-oxideplc'), report: 'success', token: { isCancellationRequested: false, onCancellationRequested(fn) { state.cancel = fn; return disposable; } } };
   class Position { constructor(line, character) { Object.assign(this, { line, character }); } }
   class Range { constructor(...args) { this.args = args; } }
   class Diagnostic { constructor(range, message, severity) { Object.assign(this, { range, message, severity }); } }
@@ -45,7 +45,7 @@ async function harness(t) {
   };
   const run = async (executable, args, options) => {
     calls.push({ executable, args, options });
-    if (args[0] === '--version') return { code: 0, stdout: state.badVersion ? 'oxidec wrong' : core.VERSION, stderr: '' };
+    if (args[0] === '--version') return { code: 0, stdout: state.badVersion ? 'oxideplc wrong' : core.VERSION, stderr: '' };
     if (state.during) await state.during(options);
     if (state.report === 'malformed') return { code: 0, stdout: '{}', stderr: '' };
     const source = { package: null, path: input };

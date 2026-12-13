@@ -91,7 +91,7 @@ async function run() {
       assert.equal((controller.diagnostics.get(document.uri) || []).length, 0);
       assert.equal((await vscode.commands.executeCommand('test.oxideplc.check')).status, 'success');
       cases.push('saved edit clears stale diagnostics and valid restoration succeeds');
-      await config.update('compilerPath', path.join(root, 'missing-oxidec'), vscode.ConfigurationTarget.Global);
+      await config.update('compilerPath', path.join(root, 'missing-oxideplc'), vscode.ConfigurationTarget.Global);
       assert.equal((await vscode.commands.executeCommand('test.oxideplc.check')).status, 'error');
       await config.update('compilerPath', selectedCompiler, vscode.ConfigurationTarget.Global);
       cases.push('missing executable fails without a crash or fallback tool');

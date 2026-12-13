@@ -6,7 +6,7 @@ const os = require('node:os');
 const fs = require('node:fs/promises');
 const core = require('../core');
 const repo = path.resolve(__dirname, '../../..');
-const cli = process.env.OXIDEPLC_TEST_COMPILER || path.join(repo, 'target/release', process.platform === 'win32' ? 'oxidec.exe' : 'oxidec');
+const cli = process.env.OXIDEPLC_TEST_COMPILER || path.join(repo, 'target/release', process.platform === 'win32' ? 'oxideplc.exe' : 'oxideplc');
 const source = { package: null, path: path.resolve('input.rs') };
 const encode = value => ({ code: 0, stdout: JSON.stringify(value), stderr: '' });
 

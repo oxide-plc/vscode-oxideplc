@@ -16,7 +16,7 @@ function createController(vscode, run = core.runTool) {
   function compiler() {
     // Deliberately ignore workspace, folder and language-specific executable overrides.
     const executable = vscode.workspace.getConfiguration('oxideplc').inspect('compilerPath')?.globalValue;
-    if (typeof executable !== 'string' || !path.isAbsolute(executable)) throw Error('Set a user-only absolute oxideplc.compilerPath to the reviewed local oxidec executable.');
+    if (typeof executable !== 'string' || !path.isAbsolute(executable)) throw Error('Set a user-only absolute oxideplc.compilerPath to the reviewed local oxideplc executable.');
     return executable;
   }
   function invalidate(document) {
