@@ -3,7 +3,9 @@ const { spawn } = require('node:child_process');
 const path = require('node:path');
 const fs = require('node:fs/promises');
 
-const VERSION = 'oxideplc 1.0.0-alpha';
+const VERSION = 'oxideplc 1.0.0-alpha.1';
+const SUPPORTED_VERSIONS = Object.freeze([VERSION, 'oxideplc 1.0.0-alpha']);
+const compatibleVersion = value => SUPPORTED_VERSIONS.includes(value);
 const TARGETS = ['s7-1200', 's7-1500', 'iec-st'];
 const MAX_SOURCE = 256 * 1024;
 const MAX_OUTPUT = 8 * 1024 * 1024;
@@ -144,4 +146,4 @@ function report(result, { action, input, target, text, generated }) {
   }
   return value;
 }
-module.exports = { VERSION, TARGETS, MAX_SOURCE, MAX_OUTPUT, clean, inside, readBounded, savedSource, argumentsFor, runTool, positions, report };
+module.exports = { VERSION, SUPPORTED_VERSIONS, compatibleVersion, TARGETS, MAX_SOURCE, MAX_OUTPUT, clean, inside, readBounded, savedSource, argumentsFor, runTool, positions, report };

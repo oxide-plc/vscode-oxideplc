@@ -66,7 +66,7 @@ function createController(vscode, run = core.runTool) {
           unchanged();
           const options = { cwd: folder.uri.fsPath, signal: abort.signal };
           const versionResult = await run(executable, ['--version'], { ...options, timeout: 5000, maxBytes: 1024 });
-          if (versionResult.code !== 0 || versionResult.stderr.trim() || versionResult.stdout.trim() !== core.VERSION) throw Error(`Compiler version mismatch; expected ${core.VERSION}.`);
+          if (versionResult.code !== 0 || versionResult.stderr.trim() || !core.compatibleVersion(versionResult.stdout.trim())) throw Error(`Compiler version mismatch; expected ${core.SUPPORTED_VERSIONS.join(" or ")}.`);
           unchanged();
           const result = await run(executable, args, options);
           unchanged();

@@ -75,7 +75,7 @@ test('real compiler check/build reports and failure paths work on a quoted tempo
     }
     await fs.rmdir(other);
     const version=await core.runTool(cli,['--version']);
-    assert.equal(version.stdout.trim(),core.VERSION);
+    assert.ok(core.compatibleVersion(version.stdout.trim()));
     for (const action of ['check','build']) {
       const result=await core.runTool(cli,core.argumentsFor(action,input,'iec-st',output),{cwd:root});
       const parsed=core.report(result,{action,input,target:'iec-st',text,generated: action==='build' ? await fs.readFile(output) : undefined});
@@ -118,4 +118,10 @@ test('additive schema fields remain compatible while deliberate breaking revisio
   ]) assert.throws(() => core.report(encode(breaking), options));
   const oldPoint = { code: 1, stdout: '', stderr: JSON.stringify({ schema_version: 1, kind: 'diagnostic', severity: 'error', code: 'OXIDE-E0003', message: 'type error', source, location: { line: 0, column: 0 } }) };
   assert.throws(() => core.report(oldPoint, options), /position/);
+});
+
+
+test('compiler compatibility is an explicit reviewed allowlist', () => {
+  for (const version of ['oxideplc 1.0.0-alpha', 'oxideplc 1.0.0-alpha.1']) assert.ok(core.compatibleVersion(version));
+  for (const version of ['oxidec 1.0.0-alpha', 'oxideplc 1.0.0-alpha.2', 'oxideplc 1.0.0', '']) assert.equal(core.compatibleVersion(version), false);
 });
