@@ -1,0 +1,40 @@
+{
+  "name": "oxideplc-local",
+  "displayName": "OxidePLC Local",
+  "description": "Explicit local PLC checks, source builds and source origins; Rust language support stays with rust-analyzer.",
+  "version": "1.0.0-alpha",
+  "publisher": "oxideplc-local",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "engines": { "vscode": "^1.100.0" },
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "categories": ["Other"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "PLC commands require a trusted local workspace and explicit invocation.",
+      "restrictedConfigurations": ["oxideplc.compilerPath"]
+    },
+    "virtualWorkspaces": { "supported": false }
+  },
+  "contributes": {
+    "commands": [
+      { "command": "oxideplc.check", "title": "OxidePLC: Check Active PLC File", "enablement": "isWorkspaceTrusted" },
+      { "command": "oxideplc.build", "title": "OxidePLC: Build Active PLC File", "enablement": "isWorkspaceTrusted" },
+      { "command": "oxideplc.showOrigin", "title": "OxidePLC: Show Generated Source Origin", "enablement": "isWorkspaceTrusted" }
+    ],
+    "configuration": {
+      "title": "OxidePLC",
+      "properties": {
+        "oxideplc.compilerPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "User-only absolute path to the reviewed local oxidec 1.0.0-alpha executable. Workspace overrides and PATH lookup are never used."
+        }
+      }
+    }
+  },
+  "scripts": { "test": "node --test test/*.test.js" }
+}
