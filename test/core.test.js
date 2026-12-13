@@ -96,7 +96,7 @@ test('real compiler check/build reports and failure paths work on a quoted tempo
 test('private manifest declares trust, user-only configuration and no dependency or language ownership', () => {
   const manifest = require('../package.json');
   assert.equal(manifest.private, true);
-  assert.equal(manifest.license, 'GPL-3.0-only');
+  assert.equal(manifest.license, 'Apache-2.0');
   assert.equal(manifest.version, '1.0.0-alpha');
   assert.equal(manifest.dependencies, undefined);
   assert.equal(manifest.devDependencies, undefined);
