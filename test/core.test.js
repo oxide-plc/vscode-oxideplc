@@ -58,7 +58,7 @@ test('runner bounds, missing executable, cancellation and timeout are nonfatal',
 test('real compiler check/build reports and failure paths work on a quoted temporary project', async () => {
   const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'oxide-vscode-')));
   try {
-    const input=path.join(root,'plant $(literal) "quoted".rs'), output=path.join(root,'plant output.st');
+    const input=path.join(root, process.platform === 'win32' ? 'plant $(literal) spaces.rs' : 'plant $(literal) "quoted".rs'), output=path.join(root,'plant output.st');
     const text='pub fn gate(a: bool, b: bool) -> bool { a && b }\n';
     await fs.writeFile(input,text);
     await core.savedSource(input,root,text);
