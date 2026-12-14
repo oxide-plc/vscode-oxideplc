@@ -93,11 +93,13 @@ test('real compiler check/build reports and failure paths work on a quoted tempo
   } finally { await fs.rm(root,{recursive:true,force:true}); }
 });
 
-test('private manifest declares trust, user-only configuration and no dependency or language ownership', () => {
+test('Marketplace manifest declares trust, user-only configuration and no dependency or language ownership', () => {
   const manifest = require('../package.json');
-  assert.equal(manifest.private, true);
+  assert.equal(manifest.private, undefined);
+  assert.equal(manifest.publisher, 'oxide-plc');
+  assert.equal(manifest.name, 'oxideplc');
   assert.equal(manifest.license, 'Apache-2.0');
-  assert.equal(manifest.version, '1.0.0-alpha');
+  assert.equal(manifest.version, '0.1.0');
   assert.equal(manifest.dependencies, undefined);
   assert.equal(manifest.devDependencies, undefined);
   assert.equal(manifest.contributes.languages, undefined);
@@ -122,6 +124,6 @@ test('additive schema fields remain compatible while deliberate breaking revisio
 
 
 test('compiler compatibility is an explicit reviewed allowlist', () => {
-  for (const version of ['oxideplc 1.0.0-alpha', 'oxideplc 1.0.0-alpha.1', 'oxideplc 1.0.0-alpha.2']) assert.ok(core.compatibleVersion(version));
-  for (const version of ['oxidec 1.0.0-alpha', 'oxideplc 1.0.0-alpha.3', 'oxideplc 1.0.0', '']) assert.equal(core.compatibleVersion(version), false);
+  for (const version of ['oxideplc 1.0.0-alpha', 'oxideplc 1.0.0-alpha.1', 'oxideplc 1.0.0-alpha.2', 'oxideplc 1.0.0-alpha.3']) assert.ok(core.compatibleVersion(version));
+  for (const version of ['oxidec 1.0.0-alpha', 'oxideplc 1.0.0-alpha.4', 'oxideplc 1.0.0', '']) assert.equal(core.compatibleVersion(version), false);
 });

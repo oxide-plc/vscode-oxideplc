@@ -1,28 +1,50 @@
 {
-  "name": "oxideplc-local",
-  "displayName": "OxidePLC Local",
-  "description": "Explicit local PLC checks, source builds and source origins; Rust language support stays with rust-analyzer.",
-  "version": "1.0.0-alpha",
-  "publisher": "oxideplc-local",
-  "private": true,
+  "name": "oxideplc",
+  "displayName": "OxidePLC",
+  "description": "Check bounded Rust and generate experimental Siemens SCL or IEC Structured Text with a local OxidePLC compiler.",
+  "version": "0.1.0",
+  "publisher": "oxide-plc",
   "license": "Apache-2.0",
-  "engines": { "vscode": "^1.100.0" },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
   "main": "./extension.js",
-  "extensionKind": ["ui"],
-  "categories": ["Other"],
+  "extensionKind": [
+    "ui"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
       "description": "PLC commands require a trusted local workspace and explicit invocation.",
-      "restrictedConfigurations": ["oxideplc.compilerPath"]
+      "restrictedConfigurations": [
+        "oxideplc.compilerPath"
+      ]
     },
-    "virtualWorkspaces": { "supported": false }
+    "virtualWorkspaces": {
+      "supported": false
+    }
   },
   "contributes": {
     "commands": [
-      { "command": "oxideplc.check", "title": "OxidePLC: Check Active PLC File", "enablement": "isWorkspaceTrusted" },
-      { "command": "oxideplc.build", "title": "OxidePLC: Build Active PLC File", "enablement": "isWorkspaceTrusted" },
-      { "command": "oxideplc.showOrigin", "title": "OxidePLC: Show Generated Source Origin", "enablement": "isWorkspaceTrusted" }
+      {
+        "command": "oxideplc.check",
+        "title": "OxidePLC: Check Active PLC File",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "oxideplc.build",
+        "title": "OxidePLC: Build Active PLC File",
+        "enablement": "isWorkspaceTrusted"
+      },
+      {
+        "command": "oxideplc.showOrigin",
+        "title": "OxidePLC: Show Generated Source Origin",
+        "enablement": "isWorkspaceTrusted"
+      }
     ],
     "configuration": {
       "title": "OxidePLC",
@@ -31,10 +53,31 @@
           "type": "string",
           "default": "",
           "scope": "machine",
-          "description": "User-only absolute path to the reviewed local oxideplc 1.0.0-alpha, 1.0.0-alpha.1 or 1.0.0-alpha.2 executable. Workspace overrides and PATH lookup are never used."
+          "description": "User-only absolute path to the reviewed local oxideplc 1.0.0-alpha.3, 1.0.0-alpha.2, 1.0.0-alpha.1 or 1.0.0-alpha executable. Workspace overrides and PATH lookup are never used."
         }
       }
     }
   },
-  "scripts": { "test": "node --test test/*.test.js" }
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "icon": "assets/icon.png",
+  "homepage": "https://github.com/oxide-plc/oxide-plc",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oxide-plc/oxide-plc.git",
+    "directory": "editors/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/oxide-plc/oxide-plc/issues"
+  },
+  "keywords": [
+    "plc",
+    "siemens",
+    "scl",
+    "step7",
+    "s7-1200",
+    "s7-1500",
+    "structured-text"
+  ]
 }

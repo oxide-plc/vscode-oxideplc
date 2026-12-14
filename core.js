@@ -3,8 +3,8 @@ const { spawn } = require('node:child_process');
 const path = require('node:path');
 const fs = require('node:fs/promises');
 
-const VERSION = 'oxideplc 1.0.0-alpha.2';
-const SUPPORTED_VERSIONS = Object.freeze([VERSION, 'oxideplc 1.0.0-alpha.1', 'oxideplc 1.0.0-alpha']);
+const VERSION = 'oxideplc 1.0.0-alpha.3';
+const SUPPORTED_VERSIONS = Object.freeze([VERSION, 'oxideplc 1.0.0-alpha.2', 'oxideplc 1.0.0-alpha.1', 'oxideplc 1.0.0-alpha']);
 const compatibleVersion = value => SUPPORTED_VERSIONS.includes(value);
 const TARGETS = ['s7-1200', 's7-1500', 'iec-st'];
 const MAX_SOURCE = 256 * 1024;

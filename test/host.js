@@ -3,13 +3,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const vscode = require('vscode');
-const { createController } = require('../extension');
+
 
 async function run() {
   const cases = [];
-  const extension = vscode.extensions.getExtension('oxideplc-local.oxideplc-local');
+  const extension = vscode.extensions.getExtension('oxide-plc.oxideplc');
   assert.ok(extension, 'development extension is installed');
   await extension.activate();
+  const { createController } = require(path.join(extension.extensionPath, 'extension.js'));
   const commands = await vscode.commands.getCommands(true);
   for (const id of ['oxideplc.check', 'oxideplc.build', 'oxideplc.showOrigin']) assert.ok(commands.includes(id));
   cases.push('actual extension activation and command registration');
@@ -38,7 +39,7 @@ async function run() {
     } }),
     window: new Proxy(vscode.window, { get(object, key) { return ui[key] || object[key]; } })
   };
-  const core = require('../core');
+  const core = require(path.join(extension.extensionPath, 'core.js'));
   const controller = createController(bridge, (...args) => { invoked++; return core.runTool(...args); });
   try {
     if (!expectedTrust) {
