@@ -6,7 +6,7 @@ async function main() {
   if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error('Explicit stable VS Code version required');
   const executable = await downloadAndUnzipVSCode(version);
   const cli = resolveCliPathFromVSCodeExecutablePath(executable);
-  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `cli=${cli}\n`);
+  if (process.env.GITHUB_OUTPUT) await fs.appendFile(process.env.GITHUB_OUTPUT, `cli=${cli}\nexecutable=${executable}\n`);
   console.log(cli);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
