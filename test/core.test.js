@@ -122,6 +122,6 @@ test('additive schema fields remain compatible while deliberate breaking revisio
 
 
 test('compiler compatibility is an explicit reviewed allowlist', () => {
-  for (const version of ['oxideplc 1.0.0-alpha', 'oxideplc 1.0.0-alpha.1']) assert.ok(core.compatibleVersion(version));
-  for (const version of ['oxidec 1.0.0-alpha', 'oxideplc 1.0.0-alpha.2', 'oxideplc 1.0.0', '']) assert.equal(core.compatibleVersion(version), false);
+  for (const version of ['oxideplc 1.0.0-alpha', 'oxideplc 1.0.0-alpha.1', 'oxideplc 1.0.0-alpha.2']) assert.ok(core.compatibleVersion(version));
+  for (const version of ['oxidec 1.0.0-alpha', 'oxideplc 1.0.0-alpha.3', 'oxideplc 1.0.0', '']) assert.equal(core.compatibleVersion(version), false);
 });

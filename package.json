@@ -31,7 +31,7 @@
           "type": "string",
           "default": "",
           "scope": "machine",
-          "description": "User-only absolute path to the reviewed local oxideplc 1.0.0-alpha or 1.0.0-alpha.1 executable. Workspace overrides and PATH lookup are never used."
+          "description": "User-only absolute path to the reviewed local oxideplc 1.0.0-alpha, 1.0.0-alpha.1 or 1.0.0-alpha.2 executable. Workspace overrides and PATH lookup are never used."
         }
       }
     }
