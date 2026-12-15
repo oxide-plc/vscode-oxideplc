@@ -2,7 +2,7 @@
   "name": "oxideplc",
   "displayName": "OxidePLC",
   "description": "Check bounded Rust and generate experimental Siemens SCL or IEC Structured Text with a local OxidePLC compiler.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "oxide-plc",
   "license": "Apache-2.0",
   "engines": {
@@ -62,14 +62,13 @@
     "test": "node --test test/*.test.js"
   },
   "icon": "assets/icon.png",
-  "homepage": "https://github.com/oxide-plc/oxide-plc",
+  "homepage": "https://github.com/oxide-plc/vscode-oxideplc",
   "repository": {
     "type": "git",
-    "url": "https://github.com/oxide-plc/oxide-plc.git",
-    "directory": "editors/vscode"
+    "url": "https://github.com/oxide-plc/vscode-oxideplc.git"
   },
   "bugs": {
-    "url": "https://github.com/oxide-plc/oxide-plc/issues"
+    "url": "https://github.com/oxide-plc/vscode-oxideplc/issues"
   },
   "keywords": [
     "plc",

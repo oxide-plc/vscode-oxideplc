@@ -1,0 +1,71 @@
+name: Publish Marketplace prerelease
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        required: true
+        type: string
+      package_run_id:
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: marketplace-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'oxide-plc/vscode-oxideplc' && github.ref == 'refs/heads/main'
+    environment: vscode-marketplace
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate immutable tested source
+        id: source
+        env:
+          TAG: ${{ inputs.tag }}
+          RUN_ID: ${{ inputs.package_run_id }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          commit=$(git rev-parse --verify "refs/tags/$TAG^{commit}")
+          git merge-base --is-ancestor "$commit" origin/main
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > "$RUNNER_TEMP/run.json"
+          jq -e --arg commit "$commit" --arg repo "$GITHUB_REPOSITORY" '.head_sha == $commit and .head_repository.full_name == $repo and .event == "push" and .path == ".github/workflows/ci.yml" and .status == "completed" and .conclusion == "success"' "$RUNNER_TEMP/run.json"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          ref: ${{ steps.source.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+        working-directory: tools
+      - name: Inspect exact tested VSIX
+        env:
+          TAG: ${{ inputs.tag }}
+          RUN_ID: ${{ inputs.package_run_id }}
+          SOURCE: ${{ steps.source.outputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -e --arg version "${TAG#v}" '.version == $version and .publisher == "oxide-plc" and .name == "oxideplc"' package.json
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name vscode-vsix --dir "$RUNNER_TEMP/approved-vsix"
+          node tools/verify-vsix.js "$RUNNER_TEMP/approved-vsix/oxideplc.vsix" "$RUNNER_TEMP/inspection.json"
+          digest=$(jq -r .sha256 "$RUNNER_TEMP/inspection.json")
+          jq -e --arg source "$SOURCE" --arg digest "$digest" '.source_commit == $source and .sha256 == $digest and .prerelease == true' "$RUNNER_TEMP/approved-vsix/vsix-build.json"
+      - name: Publish reviewed bytes through OIDC
+        run: node tools/node_modules/@vscode/vsce/vsce publish --oidc --pre-release --packagePath "$RUNNER_TEMP/approved-vsix/oxideplc.vsix"

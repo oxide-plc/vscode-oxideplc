@@ -5,8 +5,8 @@ const path = require('node:path');
 const os = require('node:os');
 const fs = require('node:fs/promises');
 const core = require('../core');
-const repo = path.resolve(__dirname, '../../..');
-const cli = process.env.OXIDEPLC_TEST_COMPILER || path.join(repo, 'target/release', process.platform === 'win32' ? 'oxideplc.exe' : 'oxideplc');
+const cli = process.env.OXIDEPLC_TEST_COMPILER;
+assert.ok(cli && path.isAbsolute(cli), 'Set OXIDEPLC_TEST_COMPILER to a reviewed absolute compiler path');
 const source = { package: null, path: path.resolve('input.rs') };
 const encode = value => ({ code: 0, stdout: JSON.stringify(value), stderr: '' });
 
@@ -99,7 +99,7 @@ test('Marketplace manifest declares trust, user-only configuration and no depend
   assert.equal(manifest.publisher, 'oxide-plc');
   assert.equal(manifest.name, 'oxideplc');
   assert.equal(manifest.license, 'Apache-2.0');
-  assert.equal(manifest.version, '0.1.0');
+  assert.equal(manifest.version, '0.1.1');
   assert.equal(manifest.dependencies, undefined);
   assert.equal(manifest.devDependencies, undefined);
   assert.equal(manifest.contributes.languages, undefined);

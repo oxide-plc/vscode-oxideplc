@@ -4,7 +4,7 @@ Check bounded Rust and generate experimental Siemens SCL or scalar IEC Structure
 Text from explicit commands in VS Code. Standard Rust editing stays with
 [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer).
 
-This is the **0.1.0 prerelease** extension. It uses a separately installed local
+This is the **0.1.1 prerelease candidate** extension. It uses a separately installed local
 OxidePLC compiler; the extension does not download or bundle a compiler.
 
 ## Get started
@@ -66,7 +66,7 @@ unvalidated. See the [target limits](https://github.com/oxide-plc/oxide-plc/blob
 
 - [Rust-to-STEP 7 workflow](https://github.com/oxide-plc/oxide-plc#from-rust-to-step-7--tia-portal)
 - [Editor setup and troubleshooting](https://github.com/oxide-plc/oxide-plc/blob/main/docs/vscode.md)
-- [Report an issue](https://github.com/oxide-plc/oxide-plc/issues)
+- [Report an issue](https://github.com/oxide-plc/vscode-oxideplc/issues)
 - [Security reporting](https://github.com/oxide-plc/oxide-plc/security/policy)
 
 Apache-2.0. Your PLC applications and generated SCL/ST may remain proprietary;

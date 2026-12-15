@@ -97,7 +97,7 @@ async function run() {
       await config.update('compilerPath', selectedCompiler, vscode.ConfigurationTarget.Global);
       cases.push('missing executable fails without a crash or fallback tool');
       const block = path.join(root, 'src/block.rs');
-      await fs.copyFile(path.resolve(__dirname, '../../../crates/cargo-oxideplc/templates/function-block/logic.rs'), block);
+      await fs.copyFile(path.resolve(__dirname, 'fixtures/function-block.rs'), block);
       document = await vscode.workspace.openTextDocument(vscode.Uri.file(block));
       await vscode.window.showTextDocument(document);
       target = 's7-1500'; output = path.join(root, 'block.scl');

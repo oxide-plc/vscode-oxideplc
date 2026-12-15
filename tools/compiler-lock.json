@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0-alpha.3",
+  "source_commit": "e13d11accb442c27e2ff980440db8c42099e3b8915bf3833f20fc30b05486833",
+  "targets": {
+    "darwin-arm64": {"target":"aarch64-apple-darwin","sha256":"f513c0102c67ca5335d7e124d6f663da1125cd5774ca550bb03cbdc03bb2ebac"},
+    "linux-x64": {"target":"x86_64-unknown-linux-gnu","sha256":"290dbf9fe5fa3cb61b39586274d17372c6055c7ad284c7297063d7c0bf76814d"},
+    "win32-x64": {"target":"x86_64-pc-windows-msvc","sha256":"c15e846849d7aaf2406e8c829647a27c7325d5ee25b4126671fe24bc83d0d3ab"}
+  }
+}
