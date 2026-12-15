@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.1 (unreleased)
+## 0.1.1
 
 - Extract into oxide-plc/vscode-oxideplc, retaining Marketplace identity and runtime behavior.
 - Standalone host/consumer CI uses checksum-pinned published compiler downloads.

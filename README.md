@@ -4,7 +4,7 @@ Check bounded Rust and generate experimental Siemens SCL or scalar IEC Structure
 Text from explicit commands in VS Code. Standard Rust editing stays with
 [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer).
 
-This is the **0.1.1 prerelease candidate** extension. It uses a separately installed local
+This is the **0.1.1 prerelease** extension. It uses a separately installed local
 OxidePLC compiler; the extension does not download or bundle a compiler.
 
 ## Get started
