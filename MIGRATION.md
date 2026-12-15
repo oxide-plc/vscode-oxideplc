@@ -22,3 +22,7 @@ trusted/restricted native editor tests. Neither uses the other repository's late
 Do not remove the compiler's editor directory until standalone CI and this reverse
 contract pass. Publishing permission must move to this repository's main-only environment
 before the old publishing workflow/policy is retired; retain existing user installations.
+
+The new GitHub repository uses SHA-1 object IDs. Git fast-export/import preserved
+all ten extracted commits, authors, timestamps, messages and tracked file bytes;
+HISTORY-MAP.json maps the original SHA-256 commit IDs to imported IDs.
