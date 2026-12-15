@@ -19,7 +19,7 @@ async function main() {
   const archive = path.join(directory, `compiler${suffix}`);
   await fs.writeFile(archive, bytes);
   if (process.platform === 'win32') {
-    execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', 'Expand-Archive -LiteralPath $env:OXIDE_ARCHIVE -DestinationPath $env:OXIDE_DIRECTORY'], { env: { ...process.env, OXIDE_ARCHIVE: archive, OXIDE_DIRECTORY: directory }, timeout: 60000 });
+    execFileSync('pwsh.exe', ['-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath $env:OXIDE_ARCHIVE -DestinationPath $env:OXIDE_DIRECTORY"], { env: { ...process.env, OXIDE_ARCHIVE: archive, OXIDE_DIRECTORY: directory }, timeout: 60000 });
   } else execFileSync('tar', ['-xzf', archive, '-C', directory], { timeout: 60000 });
   const compiler = path.join(directory, folder, process.platform === 'win32' ? 'oxideplc.exe' : 'oxideplc');
   const provenance = JSON.parse(await fs.readFile(path.join(directory, folder, 'BUILD.json'), 'utf8'));
