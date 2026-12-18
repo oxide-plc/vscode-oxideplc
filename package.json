@@ -62,7 +62,7 @@
     "test": "node --test test/*.test.js"
   },
   "icon": "assets/icon.png",
-  "homepage": "https://github.com/oxide-plc/vscode-oxideplc",
+  "homepage": "https://oxide-plc.github.io/",
   "repository": {
     "type": "git",
     "url": "https://github.com/oxide-plc/vscode-oxideplc.git"
